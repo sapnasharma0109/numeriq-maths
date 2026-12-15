@@ -15,3 +15,6 @@ Starter question generators for K–10; not a complete curriculum. Levels adjust
 Version 1.1: ten-question practice pages, repeatable batch checks, per-question hints and solutions, optional stopwatch/countdown. Countdown expiry does not lock practice. Replace existing index.html, app.js and style.css in GitHub to update.
 
 Version 1.2: upload all six files including new topics.js to the existing repository root. Topic and subtopic selection is available in game and worksheets. Version 1.3: online practice shows only Correct or Try again for attempted questions; no answers or explanations are displayed. Worksheet answer keys remain optional.
+
+## V2 curriculum-informed preview
+Adds upgrade.js, original SVG diagrams and additional question templates. Based on selected content from SCSA Western Australian Curriculum Mathematics Scope and sequence P–6 and 7–10 (2025, implementation 2026). Not endorsed by SCSA; not comprehensive curriculum mapping. Kindergarten is separate. Ten difficulty settings vary number ranges and some templates, not a fully validated progression. ThinkIQ currently uses mixed practice generators. Online answers remain hidden; worksheet keys remain optional. Upload all seven files at repository root. No external libraries required.

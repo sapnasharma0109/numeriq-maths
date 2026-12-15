@@ -1,0 +1,42 @@
+// Original diagrams and curriculum-informed practice, not official SCSA material.
+const svg=(body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="Mathematical diagram">${body}</svg>`;
+const txt=(x,y,s)=>`<text x="${x}" y="${y}" font-size="13" fill="#14243d" text-anchor="middle">${s}</text>`;
+const visual=(p,v,e,body)=>({...Q(p,v,e),diagram:svg(body)});
+const dots=(n)=>Array.from({length:n},(_,i)=>`<circle cx="${20+i%10*22}" cy="${25+Math.floor(i/10)*30}" r="7" fill="#167d68"/>`).join('');
+const bar=(n,k)=>Array.from({length:n},(_,i)=>`<rect x="${10+i*220/n}" y="35" width="${220/n}" height="40" fill="${i<k?'#65cbb0':'white'}" stroke="#14243d"/>`).join('');
+const rect=(a,b)=>`<rect x="45" y="20" width="150" height="75" fill="#d8eee8" stroke="#14243d" stroke-width="2"/>${txt(120,15,a+' cm')}${txt(215,60,b+' cm')}`;
+const tri=(a,b,c)=>`<path d="M35 95 L195 95 L35 15 Z" fill="#d8eee8" stroke="#14243d" stroke-width="2"/><path d="M35 82 H48 V95" fill="none" stroke="#14243d"/>${txt(115,112,a)}${txt(17,55,b)}${txt(130,45,c)}`;
+function extra(g,s,min,fn){add(g,s,min,fn)}
+// Correct year indices: Year 1=2, Year 7=8, Year 8=9.
+const limits={'Integers':{'Addition':8,'Subtraction':8,'Multiplication':9,'Division':9},'Fractions':{'Multiplication':8,'Division':8},'Decimals':{'Multiplication':8,'Division':8},'Algebra':{'Linear equations':8,'Substitution':8,'Expanding: coefficient':9,'Factorising: common factor':9},'Statistics':{'Mean':8,'Median':8,'Mode':8,'Range':8},'Pythagoras':{'Hypotenuse':9,'Missing leg':9},'Trigonometry':{'Sine ratio':10,'Cosine ratio':10,'Tangent ratio':10},'Linear Relationships':{'Gradient':10,'Intercepts':9},'Quadratics':{'Positive roots':9},'Probability':{'Simple probability':8,'Complementary events':9},'Area':{'Circles':9},'Ratio and Rates':{'Sharing':9,'Unit rates':9},'Financial Maths':{'Simple interest':10}};
+for(const [g,ss] of Object.entries(limits))for(const s of catalog[g])if(ss[s.name]!=null)s.min=ss[s.name];
+extra('Number','Picture counting',0,({a})=>visual('How many dots are shown?',a,'Count each dot once.',dots(a)));
+extra('Number','Before and after',1,({a,l})=>Q(`What number comes ${l%2?'after':'before'} ${a}?`,a+(l%2?1:-1),'Count one step.'));
+extra('Number','Missing number line',1,({a,k})=>visual('Find the missing number.',a+2*k,'Equal steps.',`<path d="M20 60 H220" stroke="#14243d"/>`+Array.from({length:5},(_,i)=>`<path d="M${20+50*i} 54 v12" stroke="#14243d"/>${txt(20+50*i,85,i===2?'?':a+i*k)}`).join('')));
+extra('Fractions','Shaded fractions',2,({y,k,x})=>{let d=y===2?2:y===3?[2,4,8][k%3]:k;let n=1+x%(d-1);return visual('What fraction is shaded? (a/b)',`${n}/${d}`,'Shaded parts divided by total parts.',bar(d,n))});
+extra('Multiplication','Arrays',3,({k,x})=>{let a=2+k%5,b=2+x%5;return visual('How many dots are in this array?',a*b,'Rows times columns.',Array.from({length:a*b},(_,i)=>`<circle cx="${35+i%b*28}" cy="${12+Math.floor(i/b)*18}" r="6" fill="#167d68"/>`).join(''))});
+extra('Geometry','Identify polygon sides',1,({k})=>{let n=3+k%5;return visual('How many sides does this shape have?',n,'Count the edges.',`<polygon points="${Array.from({length:n},(_,i)=>`${120+48*Math.cos(i*2*Math.PI/n)},${60+48*Math.sin(i*2*Math.PI/n)}`).join(' ')}" fill="#d8eee8" stroke="#14243d" stroke-width="2"/>`)});
+extra('Measurement','Analogue clocks',2,({x,y,l})=>{let h=1+x%12,m=y<4?0:[0,15,30,45][l%4];return visual('What hour is shown? (1–12)',h,'Read the short hand.',`<circle cx="120" cy="60" r="53" fill="white" stroke="#14243d"/>`+Array.from({length:12},(_,i)=>txt(120+42*Math.sin(i*Math.PI/6),64-42*Math.cos(i*Math.PI/6),i||12)).join('')+`<path d="M120 60 l${28*Math.sin((h+m/60)*Math.PI/6)} ${-28*Math.cos((h+m/60)*Math.PI/6)}" stroke="#14243d" stroke-width="5"/><path d="M120 60 l${39*Math.sin(m*Math.PI/30)} ${-39*Math.cos(m*Math.PI/30)}" stroke="#167d68" stroke-width="3"/>`)});
+extra('Area','Diagram rectangles',4,({k,x})=>visual('Find the area in cm².',k*x,'Length times width.',rect(k,x)));
+extra('Perimeter','Diagram rectangles',4,({k,x})=>visual('Find the perimeter in cm.',2*(k+x),'Add the sides.',rect(k,x)));
+extra('Pythagoras','Diagram missing side',9,({k,l})=>l%2?visual('Find the hypotenuse.',5*k,'Pythagoras theorem.',tri(3*k,4*k,'?')):visual('Find the missing leg.',4*k,'Pythagoras theorem.',tri(3*k,'?',5*k)));
+extra('Statistics','Picture graph',1,({k,x})=>{let a=1+k%5,b=1+x%5;return visual('What is the difference between the number of circles and squares?',Math.abs(a-b),'Compare the counts.',txt(28,28,'Circles')+txt(28,75,'Squares')+Array.from({length:a},(_,i)=>`<circle cx="${65+i*25}" cy="24" r="8" fill="#167d68"/>`).join('')+Array.from({length:b},(_,i)=>`<rect x="${57+i*25}" y="63" width="16" height="16" fill="#547db4"/>`).join(''))});
+extra('Statistics','Bar graph totals',4,({k,x})=>{let a=2+k%8,b=2+x%8;return visual('How many items in total?',a+b,'Add both frequencies.',`<path d="M40 10 V100 H220" fill="none" stroke="#14243d"/>`+Array.from({length:11},(_,i)=>txt(25,104-i*9,i)).join('')+`<rect x="65" y="${100-a*9}" width="45" height="${a*9}" fill="#167d68"/><rect x="145" y="${100-b*9}" width="45" height="${b*9}" fill="#547db4"/>${txt(87,115,'A')}${txt(167,115,'B')}`)});
+extra('Number','Rational or irrational',9,({x,l})=>Q(`Is ${l%2?'√'+(x*x+1):x+'/7'} rational? Enter 1 for yes, 0 for no.`,l%2?0:1,'A rational number is a ratio of integers.'));
+extra('Number','Scientific notation',10,({k,x})=>Q(`Write ${k} × 10^${1+x%5} as an ordinary number.`,k*10**(1+x%5),'Multiply by the power of ten.'));
+extra('Percentages','Percentage increase',9,({k,x})=>Q(`Increase ${100*x} by ${k}%.`,x*(100+k),'Multiply by the increase factor.'));
+extra('Algebra','Three-operation equations',9,({k,x,b,l})=>Q(`Solve ${k}(x + ${b}) − ${l} = ${k*(x+b)-l}.`,x,'Reverse the operations.'));
+extra('Algebra','Variables on both sides',10,({k,x,b})=>Q(`Solve ${k+1}x + ${b} = ${k}x + ${b+x}.`,x,'Collect variable terms.'));
+extra('Linear Relationships','Midpoint x-coordinate',10,({a,b})=>Q(`Find the x-coordinate of the midpoint of (${a}, 2) and (${b}, 8).`,(a+b)/2,'Average the x-coordinates.'));
+extra('Quadratics','Two roots: negative root',9,({x})=>Q(`Find the negative solution of x² = ${x*x}.`,-x,'Take the negative square root.'));
+extra('Algebra','Simultaneous equations',11,({x,k})=>Q(`Solve x + y = ${x+k} and x − y = ${x-k}. Give x.`,x,'Add the equations.'));
+extra('Financial Maths','Compound interest',11,({k,x})=>Q(`$${1000*x} earns ${k}% compound interest annually for 2 years. Final balance in dollars (2 decimal places)?`,Number((1000*x*(1+k/100)**2).toFixed(2)),'Apply the growth factor twice.'));
+extra('Probability','Two independent events',9,({k,x})=>Q(`A fair coin is tossed twice. Probability of ${x%2?'two heads':'exactly one head'}? (fraction or decimal)`,x%2?'1/4':'1/2','List HH, HT, TH, TT.'));
+// Keep early-year numbers bounded and select templates by actual year.
+const oldGenerate=generateTopic;
+generateTopic=function(y,l,g,s,r){const n=(a,b)=>a+Math.floor(r()*(b-a+1));if(g==='Mixed')g=available(y)[n(0,available(y).length-1)];const list=skills(y,g);const entry=list.find(z=>z.name===s)||list[n(0,list.length-1)];let max=y===0?5:y===1?Math.min(20,l*2):y===2?Math.min(20,l*2):y===3?Math.min(99,l*9):Math.min(150,10+y*3+l*5);let k=n(2,Math.min(y<4?5:12,l+2)),x=n(1,Math.min(y<4?5:30,l*2+2));return entry.fn({a:n(1,max),b:n(1,max),k,x,y,l})};
+// More age-appropriate early practice and avoid oversized picture collections.
+for(const s of catalog.Number){if(s.name==='Counting'||s.name==='Picture counting')s.fn=({a,y})=>{let v=Math.min(a,y===0?5:20);return visual('How many dots are shown?',v,'Count each dot.',dots(v))};if(s.name==='Missing number line')s.min=3}
+for(const s of catalog.Patterns)if(s.name==='Missing term')s.min=3;
+extra('Patterns','Repeating shapes',0,({x})=>{let n=3+x%4;return visual('What comes next? Enter 1 for circle or 2 for square.',n%2?2:1,'Repeat circle, square.',Array.from({length:n},(_,i)=>i%2?`<rect x="${12+i*29}" y="40" width="20" height="20" fill="#547db4"/>`:`<circle cx="${22+i*29}" cy="50" r="10" fill="#167d68"/>`).join('')+txt(22+n*29,55,'?'))});
+for(const s of catalog.Number)if(s.name==='Scientific notation')s.fn=({k,x})=>{let a=1+k%9;return Q(`Write ${a} × 10^${1+x%5} as an ordinary number.`,a*10**(1+x%5),'Multiply by the power of ten.')};
