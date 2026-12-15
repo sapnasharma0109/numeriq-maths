@@ -1,0 +1,13 @@
+# Numeriq V1
+Open index.html in a modern browser to preview. No build, dependencies, server or API keys required.
+
+## Deploy on Render
+1. Unzip the download. Sign into GitHub and create a new repository named numeriq.
+2. Upload the contents of this folder (index.html, style.css, app.js, privacy.html, README.md) to the repository root and commit.
+3. In Render dashboard choose New > Static Site. Connect GitHub and select numeriq.
+4. Name the site (e.g. numeriq-maths), select main branch, leave Root Directory blank, use `echo Ready` as Build Command and `.` as Publish Directory.
+5. Create Static Site. Once deployed, open the onrender.com URL provided by Render. Check current hosting limits and terms.
+6. Test on a phone and desktop. A custom domain can be added later in site settings.
+
+## Scope
+Starter question generators for K–10; not a complete curriculum. Levels adjust number ranges and may be manually selected. Five independently correct answers clear a game level. Daily challenge has five questions, deterministic by local date and year. Progress is browser-local. Worksheets print through the browser, including worked answers if selected. No ads, analytics, accounts or backend. Before school-wide use, review mathematical pedagogy, accessibility, curriculum coverage and hosting privacy. Domain/trademark not checked.
