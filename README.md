@@ -13,3 +13,5 @@ Open index.html in a modern browser to preview. No build, dependencies, server o
 Starter question generators for K–10; not a complete curriculum. Levels adjust number ranges and may be manually selected. Five independently correct answers clear a game level. Daily challenge has five questions, deterministic by local date and year. Progress is browser-local. Worksheets print through the browser, including worked answers if selected. No ads, analytics, accounts or backend. Before school-wide use, review mathematical pedagogy, accessibility, curriculum coverage and hosting privacy. Domain/trademark not checked.
 
 Version 1.1: ten-question practice pages, repeatable batch checks, per-question hints and solutions, optional stopwatch/countdown. Countdown expiry does not lock practice. Replace existing index.html, app.js and style.css in GitHub to update.
+
+Version 1.2: upload all six files including new topics.js to the existing repository root. Topic and subtopic selection is available in game and worksheets. Answers appear after checking attempted questions.
