@@ -40,3 +40,32 @@ for(const s of catalog.Number){if(s.name==='Counting'||s.name==='Picture countin
 for(const s of catalog.Patterns)if(s.name==='Missing term')s.min=3;
 extra('Patterns','Repeating shapes',0,({x})=>{let n=3+x%4;return visual('What comes next? Enter 1 for circle or 2 for square.',n%2?2:1,'Repeat circle, square.',Array.from({length:n},(_,i)=>i%2?`<rect x="${12+i*29}" y="40" width="20" height="20" fill="#547db4"/>`:`<circle cx="${22+i*29}" cy="50" r="10" fill="#167d68"/>`).join('')+txt(22+n*29,55,'?'))});
 for(const s of catalog.Number)if(s.name==='Scientific notation')s.fn=({k,x})=>{let a=1+k%9;return Q(`Write ${a} × 10^${1+x%5} as an ordinary number.`,a*10**(1+x%5),'Multiply by the power of ten.')};
+// V2.2: tiered arithmetic, with inverse and application formats.
+const previousGenerate=generateTopic;
+generateTopic=function(y,l,g,s,r=Math.random){
+ const n=(a,b)=>a+Math.floor(r()*(b-a+1));
+ if(g==='Mixed'){const gs=available(y);g=gs[n(0,gs.length-1)]}
+ const ss=skills(y,g);if(!ss.some(z=>z.name===s))s=ss[n(0,ss.length-1)].name;
+ if(['Addition','Subtraction','Multiplication','Division'].includes(g)&&s!=='Arrays'&&s!=='Remainders'){
+ const cap=y<=1?10:y===2?20:y===3?100:y===4?1000:10000;
+ const m=Math.max(2,Math.floor(cap*(l+1)/11));
+ let a=n(1,Math.max(1,Math.floor(m/2))),b=n(1,Math.max(1,Math.ceil(m/2)));
+ if(g==='Multiplication'||g==='Division'){a=n(2,Math.min(y<=3?5:12,2+l));b=n(1,Math.min(y<=4?10:50,2+l*(y<=4?1:3)))}
+ let u=a,v=b,z=a+b,op='+';
+ if(g==='Subtraction'){u=a+b;z=a;op='−'}
+ if(g==='Multiplication'){z=a*b;op='×'}
+ if(g==='Division'){u=a*b;v=a;z=b;op='÷'}
+ const e=`${u} ${op} ${v} = ${z}.`;
+ if(s==='Missing number')return l<=3?Q(`? ${op} ${v} = ${z}`,u,e):l<=6?Q(`${u} ${op} ? = ${z}`,v,e):Q(`${z} = ${l%2?'? '+op+' '+v:u+' '+op+' ?'}`,l%2?u:v,e);
+ if(l>=9&&y>=2){const c=n(1,Math.min(10,l));return Q(`(${u} ${op} ${v}) + ${c} = ?`,z+c,e+` Then add ${c}.`)}
+ if(l>=7){const p=g==='Addition'?`There are ${u} counters and ${v} more are added. How many now?`:g==='Subtraction'?`There are ${u} counters. Remove ${v}. How many remain?`:g==='Multiplication'?`${u} groups each contain ${v} counters. How many altogether?`:`Share ${u} counters equally among ${v} groups. How many per group?`;return Q(p,z,e)}
+ return Q(`${u} ${op} ${v} = ?`,z,e);
+ }
+ if(g==='Statistics'&&s==='Picture graph'){
+ const max=Math.min(7,2+Math.floor(l/2)),a=n(1,max),b=n(1,max),scale=y>=4&&l>=8?2:1;
+ const p=l<=3?'How many circles are shown?':l<=6?'How many circles and squares altogether?':'What is the difference between the number of circles and squares?';
+ return visual(p+(scale>1?' Each symbol represents 2 items.':''),(l<=3?a:l<=6?a+b:Math.abs(a-b))*scale,'Count the symbols and apply the key.',txt(28,28,'Circles')+txt(28,75,'Squares')+Array.from({length:a},(_,i)=>`<circle cx="${65+i*24}" cy="24" r="8" fill="#167d68"/>`).join('')+Array.from({length:b},(_,i)=>`<rect x="${57+i*24}" y="63" width="16" height="16" fill="#547db4"/>`).join(''));
+ }
+ if(g==='Algebra'&&s==='Linear equations'){const x=n(1,3+l),a=n(2,2+l),b=n(1,3*l);return l<=2?Q(`x + ${b} = ${x+b}`,x,'Subtract the constant.'):l<=4?Q(`${a}x = ${a*x}`,x,'Divide by the coefficient.'):l<=7?Q(`${a}x + ${b} = ${a*x+b}`,x,'Subtract then divide.'):Q(`${a}(x + ${b}) = ${a*(x+b)}`,x,'Divide then subtract.');}
+ return previousGenerate(y,l,g,s,r);
+};

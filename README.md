@@ -20,3 +20,5 @@ Version 1.2: upload all six files including new topics.js to the existing reposi
 Adds upgrade.js, original SVG diagrams and additional question templates. Based on selected content from SCSA Western Australian Curriculum Mathematics Scope and sequence P–6 and 7–10 (2025, implementation 2026). Not endorsed by SCSA; not comprehensive curriculum mapping. Kindergarten is separate. Ten difficulty settings vary number ranges and some templates, not a fully validated progression. ThinkIQ currently uses mixed practice generators. Online answers remain hidden; worksheet keys remain optional. Upload all seven files at repository root. No external libraries required.
 
 Version 2.1: topic headings, ten level tabs, compact responsive question cards and navy missing-value squares. Upload all files to existing repository.
+
+V2.2: 12 questions per practice page; tiered arithmetic, linear equations and picture graphs. Other skills retain existing difficulty generators.
