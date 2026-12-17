@@ -10,7 +10,7 @@ function matchNumber(s,v){const a=numeric(s.replace(/(?<=\d),(?=\d{3}(?:\D|$))/g
 const ndQ=(prompt,answer,kind='number',placeholder='Answer')=>({prompt,answer,kind,placeholder});
 const def=(id,label,make,param=null)=>({id,label,make,param});
 const vocabularyWords=def('words','Write in words',n=>ndQ('Write the number in words.',numberWords(n),'words','Write in words'));
-const parity=def('parity','Odd or even',n=>ndQ('Is the number odd or even?',n%2?'odd':'even','words','Odd or even'));
+const parity=def('parity','Odd or even',n=>ndQ('Classify the number as odd or even.',n%2?'odd':'even','words','Odd or even'));
 const addDay=def('add','Add an amount',(n,p)=>ndQ('Add '+p+'.',n+p),[1,1000]);
 const subtractDay=def('subtract','Subtract an amount',(n,p)=>ndQ('Subtract '+p+'.',n-p),[1,1000]);
 const round10=def('round10','Round to nearest 10',n=>ndQ('Round to the nearest 10.',Math.round(n/10)*10));
@@ -21,24 +21,24 @@ const factorQuestion=def('factors','List all positive factors',n=>ndQ('List all 
 const divisible=def('divisible','Test divisibility',(n,p)=>ndQ('Is the number divisible by '+p+'?',n%p===0?'yes':'no','words','Yes or no'),[2,25]);
 const multiply=def('multiply','Multiply by an amount',(n,p)=>ndQ('Multiply by '+p+'.',n*p),[2,25]);
 const divide=def('divide','Divide by an amount',(n,p)=>ndQ('Divide by '+p+'. Give an exact fraction or decimal if it terminates.',n/p),[2,25]);
-const tenth=def('tenth','Find one tenth',n=>ndQ('Find one tenth of the number.',n/10));
+const tenth=def('tenth','Find one tenth',n=>ndQ('Calculate one-tenth of the number.',n/10));
 const prime=def('prime','Prime or composite',n=>ndQ('Classify the number: prime, composite or neither.',isPrime(n)?'prime':n>1?'composite':'neither','words','Prime, composite or neither'));
-const digits=def('digits','Digit sum',n=>ndQ('Find the sum of its digits.',String(n).split('').reduce((a,b)=>a+Number(b),0)));
-const ones=def('ones','Ones digit',n=>ndQ('What is the ones digit?',n%10));
-const tens=def('tens','Value of tens digit',n=>ndQ('What is the value of the tens digit?',Math.floor(n/10)%10*10));
-const hundreds=def('hundreds','Value of hundreds digit',n=>ndQ('What is the value of the hundreds digit?',Math.floor(n/100)%10*100));
+const digits=def('digits','Digit sum',n=>ndQ('Calculate the sum of the digits.',String(n).split('').reduce((a,b)=>a+Number(b),0)));
+const ones=def('ones','Ones digit',n=>ndQ('Identify the ones digit.',n%10));
+const tens=def('tens','Value of tens digit',n=>ndQ('Determine the value of the tens digit.',Math.floor(n/10)%10*10));
+const hundreds=def('hundreds','Value of hundreds digit',n=>ndQ('Determine the value of the hundreds digit.',Math.floor(n/100)%10*100));
 const more=def('more','Number immediately after',n=>ndQ('Write the next whole number.',n+1));
 const less=def('less','Number immediately before',n=>ndQ('Write the previous whole number.',n-1));
 const double=def('double','Double',n=>ndQ('Double the number.',2*n));
-const half=def('half','Half',n=>ndQ('Find half of the number.',n/2));
+const half=def('half','Half',n=>ndQ('Calculate half of the number.',n/2));
 const pct=def('pct','Percentage of the number',(n,p)=>ndQ('Find '+p+'% of the number.',n*p/100),[1,100]);
 const increase=def('increase','Percentage increase',(n,p)=>ndQ('Increase the number by '+p+'%.',n*(100+p)/100),[1,100]);
 const decrease=def('decrease','Percentage decrease',(n,p)=>ndQ('Decrease the number by '+p+'%.',n*(100-p)/100),[1,100]);
-const square=def('square','Square the number',n=>ndQ('Find the square of the number.',n*n));
-const remainder=def('remainder','Remainder',(n,p)=>ndQ('What is the remainder when the number is divided by '+p+'?',n%p),[2,25]);
+const square=def('square','Square the number',n=>ndQ('Evaluate the square of the number.',n*n));
+const remainder=def('remainder','Remainder',(n,p)=>ndQ('Determine the remainder when the number is divided by '+p+'.',n%p),[2,25]);
 const fraction=def('fraction','Find a unit fraction',(n,p)=>ndQ('Find 1/'+p+' of the number. Give an exact fraction or terminating decimal.',n/p),[2,25]);
 const orderOps=def('orderOps','Order of operations',(n,p)=>ndQ('Evaluate '+n+' − '+p+' × 3.',n-3*p),[2,100]);
-const diffSquare=def('diffSquare','Distance to next square',n=>{const next=(Math.floor(Math.sqrt(n))+1)**2;return ndQ('How much must be added to reach the next square number strictly greater than '+n+'?',next-n)});
+const diffSquare=def('diffSquare','Distance to next square',n=>{const next=(Math.floor(Math.sqrt(n))+1)**2;return ndQ('Determine the amount that must be added to reach the next square number greater than '+n+'.',next-n)});
 const hcf=def('hcf','Highest common factor',(n,p)=>{let a=n,b=p;while(b){[a,b]=[b,a%b]}return ndQ('Find the HCF of '+n+' and '+p+'.',a)},[2,200]);
 const ndBanks=[
  [vocabularyWords,less,more,addDay,subtractDay,round10,parity,pattern,ones,double,tens,half,digits],
@@ -62,10 +62,8 @@ function markNd(row,q){const val=row.value.trim();if(!val)return '';let ok=false
 function renderND(){
  $('dayNumber').value=ndNumber;$('ndBigNumber').textContent=ndNumber;$('ndDate').textContent=ndInfo();$('ndFeedback').textContent='';const nav=$('numberLevels');nav.replaceChildren();['Foundation','Developing','Challenge'].forEach((label,i)=>{const b=makeEl('button',i+1===ndLevel?'selected':'','Level '+(i+1)+' · '+label);b.type='button';b.setAttribute('aria-pressed',String(i+1===ndLevel));b.onclick=()=>{ndLevel=i+1;freshDay()};nav.append(b)});
  const root=$('numberRows');root.replaceChildren();ndRows.forEach((row,i)=>{
- const d=getNdDef(row.id),q=d.make(ndNumber,row.param),el=makeEl('div','nd-row'),num=makeEl('span','nd-row-number',i+1),quest=makeEl('div','nd-question'),label=makeEl('label','nd-prompt',q.prompt);label.htmlFor='ndAns'+i;quest.append(label);
- const edit=makeEl('div','nd-edit no-print'),select=makeEl('select');select.setAttribute('aria-label','Change question '+(i+1));for(const item of ndBanks[ndLevel-1])select.add(new Option(item.label,item.id));select.value=row.id;select.onchange=()=>{ndRows[i]=newNdRow(select.value);renderND()};edit.append(select);
- if(d.param){const p=makeEl('input');p.type='number';p.step='1';const [min,max]=paramRange(d);p.min=min;p.max=max;p.value=row.param;p.setAttribute('aria-label','Extra number for question '+(i+1));p.title='Extra number';p.onchange=()=>{if(p.checkValidity()&&p.value!==''){row.param=Number(p.value);row.value='';row.status='';renderND()}else{p.value=row.param}};edit.append(p)}
- const change=makeEl('button','secondary','↻');change.type='button';change.title='Change question';change.setAttribute('aria-label','Randomise question '+(i+1));change.onclick=()=>{const bank=ndBanks[ndLevel-1].filter(z=>z.id!==row.id);const id=bank[ndRand(0,bank.length-1)].id;ndRows[i]=newNdRow(id);renderND()};edit.append(change);quest.append(edit);
+ const d=getNdDef(row.id),q=d.make(ndNumber,row.param),el=makeEl('div','nd-row'),num=makeEl('span','nd-row-number',i+1),quest=makeEl('div','nd-question'),label=makeEl('label','nd-prompt',formatMath(q.prompt));label.htmlFor='ndAns'+i;quest.append(label);
+ const change=makeEl('button','nd-random no-print','↻');change.type='button';change.title='Replace with a different question';change.setAttribute('aria-label','Replace question '+(i+1));change.onclick=()=>{const used=new Set(ndRows.map(r=>r.id));const bank=ndBanks[ndLevel-1].filter(z=>!used.has(z.id));const id=bank[ndRand(0,bank.length-1)].id;ndRows[i]=newNdRow(id);renderND()};quest.append(change);
  const answers=makeEl('div','nd-answer-area'),input=makeEl('input','nd-answer');input.id='ndAns'+i;input.placeholder=q.placeholder;input.autocomplete='off';input.value=row.value;const status=makeEl('div','nd-status',row.status);status.setAttribute('aria-live','polite');const line=makeEl('div','print-answer');if(['set','list','words'].includes(q.kind))line.className+=' print-answer-long';input.oninput=()=>{row.value=input.value;row.status='';status.textContent='';el.classList.remove('nd-right','nd-wrong');$('ndFeedback').textContent=''};answers.append(input,status,line);el.classList.toggle('nd-right',row.status==='Correct!');el.classList.toggle('nd-wrong',row.status==='Try again');el.append(num,quest,answers);root.append(el)
  });
 }
@@ -76,7 +74,7 @@ function setupNumberDay(){
  $('dailyNumber').onclick=freshDay;
  $('randomQuestions').onclick=()=>{const pool=[...ndBanks[ndLevel-1]];ndRows=Array.from({length:10},()=>newNdRow(pool.splice(ndRand(0,pool.length-1),1)[0].id));renderND()};
  $('clearNumberAnswers').onclick=()=>{ndRows.forEach(row=>{row.value='';row.status=''});renderND()};
- $('numberForm').onsubmit=e=>{e.preventDefault();ndRows.forEach(row=>row.status=markNd(row,getNdDef(row.id).make(ndNumber,row.param)));renderND();const c=ndRows.filter(r=>r.status==='Correct!').length;$('ndFeedback').textContent=c+'/10 correct. '+(c===10?'🎉 Well done!':'Keep going — check again anytime.');if(c===10)award('Number of the Day Level '+ndLevel,'🌟')};
+ $('numberForm').onsubmit=e=>{e.preventDefault();ndRows.forEach(row=>row.status=markNd(row,getNdDef(row.id).make(ndNumber,row.param)));renderND();const c=ndRows.filter(r=>r.status==='Correct!').length;$('ndFeedback').textContent=c+'/10 correct. '+(c===10?'🎉 Well done!':'Review your responses and check again at any time.');if(c===10)award('Number of the Day Level '+ndLevel,'🌟')};
  $('printNumber').onclick=()=>window.print();
 }
 function initNumberDay(){if(!ndInitialised||ndDateKey!==dateKey()){ndInitialised=true;freshDay()}else renderND()}
