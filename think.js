@@ -120,10 +120,7 @@ function thinkQuestion(y,l,g,s,r=Math.random,i=0){
  case 'Ratio and Rates':
   if(s==='Sharing'){let A=k,B=x,N=(A+B)*a;return q('A grant of $'+N+' is shared between two clubs in the ratio '+A+':'+B+'. '+(t>=4?'The first club spends $'+Math.min(c,A*a)+' on supplies. Determine its remaining money in dollars.':'Determine the amount received by the first club in dollars.'),A*a-(t>=4?Math.min(c,A*a):0))}
   return q('A shop sells '+k+' notebooks for $'+k*x+'. '+(t>=3?'Determine the cost of '+(k+c)+' notebooks at the same rate, in dollars.':'Calculate the cost of one notebook in dollars.'),x*(t>=3?k+c:1));
- case 'Financial Maths':
-  if(s==='Money and change')return q(child+' has $'+(a+b+c)+'. A book costs $'+a+' and '+(t>=3?'lunch costs $'+b+'.':'a friend offers to pay for lunch.')+' Determine the amount of money remaining in dollars.',b+c-(t>=3?b:0));
-  if(s==='Simple interest')return q('A savings account contains $'+(100*a)+' and earns simple interest at '+k+'% per annum for '+t+' years. '+(t>=3?'Calculate the final balance in dollars.':'Calculate the interest earned in dollars.'),a*k*t+(t>=3?100*a:0));
-  return q('A savings account contains $'+(100*a)+'. Interest of '+k+'% is compounded annually for '+(t+1)+' years. '+(t>=4?'A withdrawal of $'+b+' is made at the end. ':'')+'Calculate the final balance in dollars, rounded to two decimal places.',Number((100*a*(1+k/100)**(t+1)-(t>=4?b:0)).toFixed(2)));
+ case 'Financial Maths':return financeQuestion(y,l,s,r,i,null,true);
  case 'Algebra':
   if(s==='Substitution')return q('A taxi company charges $'+a+' plus $'+k+' per kilometre. A trip is '+x+' km long. '+(t>=3?'A booking fee of $'+c+' also applies. ':'')+'Evaluate the total fare in dollars.',a+k*x+(t>=3?c:0));
   if(s==='Expanding: coefficient')return q('The '+place+' has '+k+' identical stalls. Each sells '+x+' items per hour and has '+b+' items sold in advance. After h hours, total sales are represented by '+k+'('+x+'h + '+b+'). Expand the expression and determine the coefficient of h.',k*x);
@@ -185,6 +182,7 @@ function thinkQuestion(y,l,g,s,r=Math.random,i=0){
  throw new Error('Unmapped ThinkIQ subtopic: '+g+' / '+s);
 }
 function thinkSet(y,l,g,s,r=Math.random){
+ if(g==='Financial Maths')return financialSet(y,l,s,4,r,true);
  const out=[],seen=new Set();
  for(let i=0;i<4;i++){
   let q;

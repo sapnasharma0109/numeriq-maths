@@ -30,7 +30,7 @@ extra('Algebra','Variables on both sides',10,({k,x,b})=>Q(`Solve for x: ${k+1}x 
 extra('Linear Relationships','Midpoint x-coordinate',10,({a,b})=>Q(`Determine the x-coordinate of the midpoint of (${a}, 2) and (${b}, 8).`,(a+b)/2,'Average the x-coordinates.'));
 extra('Quadratics','Two roots: negative root',9,({x})=>Q(`Determine the negative solution of x² = ${x*x}.`,-x,'Take the negative square root.'));
 extra('Algebra','Simultaneous equations',11,({x,k})=>Q(`Solve the simultaneous equations x + y = ${x+k} and x − y = ${x-k}. Determine the value of x.`,x,'Add the equations.'));
-extra('Financial Maths','Compound interest',11,({k,x})=>Q(`An investment of $${1000*x} earns ${k}% compound interest annually for two years. Calculate the final balance in dollars, rounded to two decimal places.`,Number((1000*x*(1+k/100)**2).toFixed(2)),'Apply the growth factor twice.'));
+extra('Financial Maths','Compound interest',11,({y=11,l=1})=>financeQuestion(y,l,'Compound interest'));
 extra('Probability','Two independent events',9,({k,x})=>Q(`A fair coin is tossed twice. Determine the probability of ${x%2?'two heads':'exactly one head'} (fraction or decimal).`,x%2?'1/4':'1/2','List HH, HT, TH, TT.'));
 // Keep early-year numbers bounded and select templates by actual year.
 const oldGenerate=generateTopic;
@@ -46,6 +46,7 @@ generateTopic=function(y,l,g,s,r=Math.random){
  const n=(a,b)=>a+Math.floor(r()*(b-a+1));
  if(g==='Mixed'){const gs=available(y);g=gs[n(0,gs.length-1)]}
  const ss=skills(y,g);if(!ss.some(z=>z.name===s))s=ss[n(0,ss.length-1)].name;
+ if(g==='Financial Maths')return financeQuestion(y,l,s,r);
  if(['Addition','Subtraction','Multiplication','Division'].includes(g)&&s!=='Arrays'&&s!=='Remainders'){
  const cap=y<=1?10:y===2?20:y===3?100:y===4?1000:10000;
  const m=Math.max(2,Math.floor(cap*(l+1)/11));

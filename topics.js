@@ -21,6 +21,8 @@ function Q(p,v,e){
  return {p:formalPrompt(p),v:String(v),e:formatMath(e||''),h:'',reduced};
 }
 function checkMathAnswer(value,q){
+ if(q.financeUnit==='dollars')value=String(value).trim().replace(/^\$\s*/, '');
+ if(q.financeUnit==='percent')value=String(value).trim().replace(/\s*%$/, '');
  const n=numeric(value),expected=numeric(q.v);
  if(!Number.isFinite(n)||!Number.isFinite(expected)||Math.abs(n-expected)>=1e-8)return false;
  if(!q.reduced)return true;
@@ -87,8 +89,8 @@ add('Statistics','Mode',4,({a,k})=>Q(`Determine the mode of ${a}, ${a+k}, ${a} a
 add('Statistics','Range',5,({a,k})=>Q(`Calculate the range of ${a}, ${a+k} and ${a+2*k}.`,2*k,'Maximum minus minimum.'));
 add('Probability','Simple probability',4,({k,x})=>Q(`A bag contains ${x} red and ${k} blue balls. Calculate the probability of selecting a red ball at random (fraction or decimal).`,`${x}/${x+k}`,'Favourable outcomes ÷ total outcomes.'));
 add('Probability','Complementary events',7,({k,x})=>Q(`A bag contains ${x} red and ${k} blue balls. Determine the probability of not selecting a red ball at random.`,`${k}/${x+k}`,'Count blue balls and divide by total.'));
-add('Financial Maths','Money and change',2,({a,b})=>Q(`You pay $${b} using $${a+b}. Calculate the change in dollars.`,a,'Subtract the cost.'));
-add('Financial Maths','Simple interest',9,({k,x})=>Q(`Calculate the simple interest in dollars on $${100*x} at ${k}% per annum for two years.`,2*k*x,'Principal × rate × time.'));
+add('Financial Maths','Money and change',2,({y=2,l=1})=>financeQuestion(y,l,'Money and change'));
+add('Financial Maths','Simple interest',9,({y=10,l=1})=>financeQuestion(y,l,'Simple interest'));
 add('Word Problems','Equal groups',3,({k,x})=>Q(`${k} boxes each contain ${x} pencils. Calculate the total number of pencils.`,k*x,'Multiply boxes by pencils per box.'));
 function available(y){return Object.keys(catalog).filter(g=>catalog[g].some(s=>s.min<=y))}
 function skills(y,g){return (catalog[g]||[]).filter(s=>s.min<=y)}

@@ -64,3 +64,9 @@ body[data-page="think"] .qcard.right{border-color:#16835d}body[data-page="think"
  .nd-title-copy{grid-column:1}.nd-title h2{font-size:16pt}.nd-number{grid-column:2;background:white;color:#111;width:29mm;height:29mm;border-radius:0;box-shadow:none;padding:2mm}.nd-number span{color:#333}.nd-number strong{font-size:25pt}
  .nd-question{display:block}.nd-prompt{color:#111}.nd-row{padding:2.5mm 1mm;min-height:16mm}
 }
+
+/* Contextual Financial Maths story cards: comfortable reading of scenarios. */
+.qcard.finance-card{align-items:stretch;justify-content:space-between;text-align:left;padding:38px 16px 10px}
+.qcard.finance-card label{font-size:1.05rem;line-height:1.55;font-weight:550;overflow-wrap:break-word}
+.qcard.finance-card input{width:min(100%,220px);text-align:left;align-self:center}
+.qcard.finance-card .qstatus{text-align:center}
