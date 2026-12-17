@@ -1,24 +1,28 @@
-# Numeriq V1
-Open index.html in a modern browser to preview. No build, dependencies, server or API keys required.
+# Numeriq V2.3 — Curriculum index and classroom tools
 
-## Deploy on Render
-1. Unzip the download. Sign into GitHub and create a new repository named numeriq.
-2. Upload the contents of this folder (index.html, style.css, app.js, privacy.html, README.md) to the repository root and commit.
-3. In Render dashboard choose New > Static Site. Connect GitHub and select numeriq.
-4. Name the site (e.g. numeriq-maths), select main branch, leave Root Directory blank, use `echo Ready` as Build Command and `.` as Publish Directory.
-5. Create Static Site. Once deployed, open the onrender.com URL provided by Render. Check current hosting limits and terms.
-6. Test on a phone and desktop. A custom domain can be added later in site settings.
+A static website. No server, build step, AI API keys or registration required. The existing V2.2 practice question catalogue, diagrams, level tabs, twelve-question sets, timed practice, local achievements, worksheet generator, ThinkIQ and DailyIQ are retained. Original Cloudflare Web Analytics token supplied by the site owner has been reinstated in index.html, and privacy.html discloses the service.
 
-## Scope
-Starter question generators for K–10; not a complete curriculum. Levels adjust number ranges and may be manually selected. Ten independently correct answers clear a game level. Daily challenge has ten questions, deterministic by local date and year. Progress is browser-local. Worksheets print through the browser, including worked answers if selected. No ads, analytics, accounts or backend. Before school-wide use, review mathematical pedagogy, accessibility, curriculum coverage and hosting privacy. Domain/trademark not checked.
+## Preview
+Extract the ZIP, keep every file together, and open index.html in a browser. For best results use a local static server or deploy to your existing Render Static Site. Cloudflare reports actual traffic only once the deployed page can load the external script.
 
-Version 1.1: ten-question practice pages, repeatable batch checks, per-question hints and solutions, optional stopwatch/countdown. Countdown expiry does not lock practice. Replace existing index.html, app.js and style.css in GitHub to update.
+## Update the existing site (no new repository)
+1. Download and extract the ZIP.
+2. Open your existing Numeriq GitHub repository (not Daily Blessing).
+3. Add file > Upload files. Upload all nine extracted files into the repository root, replacing same-name files. Do not upload the ZIP or a containing folder.
+4. Commit directly to main with message "Numeriq V2.3 - curriculum index and classroom tools".
+5. In Render open the existing numeriq-maths Static Site. Wait for automatic deployment, or choose Manual Deploy > Deploy latest commit.
+6. Reload the deployed URL. Use Ctrl+F5 (Windows) or Cmd+Shift+R (Mac).
+7. Test every navigation link, timer, a correct and incorrect answer, and Number of the Day print preview. Check Cloudflare dashboard for incoming traffic.
 
-Version 1.2: upload all six files including new topics.js to the existing repository root. Topic and subtopic selection is available in game and worksheets. Version 1.3: online practice shows only Correct or Try again for attempted questions; no answers or explanations are displayed. Worksheet answer keys remain optional.
+## New features
+- Homepage has textbook-style topic and subtopic links and a separate year-by-year index. Both expose all 96 existing generator subtopics (where age-appropriate) directly. A topic-first link retains the saved year if appropriate or switches to the earliest available year. Year-first links open the selected year and subtopic. Deep links can be copied to share activities.
+- Five times-table levels, exactly as provided: 1: 1,2,5,10; 2: 2,3,5,10,11; 3: 2–11; 4: 6,7,8,9,12,13,14,15; 5: 11–25. Mixed or individual table; multiplier choices 1–10, 1–12 (default), or 1–25. Twelve questions, timed or untimed, correct/try again, fresh sets, local rewards. Level 5 has 15 possible tables, so one 12-question set cannot include every table. Rotate through fresh sets.
+- Searchable vocabulary: 303 original glossary entries in eight sections; definition and example for each. This is a substantial K–10 glossary, not an exhaustive list of every possible maths word.
+- Number of the Day: ten questions, three levels (Foundation, Developing, Challenge). A date-seeded default number and default question set; random number, manual number 1–9999, per-row question selector and randomiser, editable extra operands where applicable, randomise all questions, clear answers, check at any time. Date defaults are based on the browser's local date. Words, comma-separated lists, numerical and fraction answers are accepted as applicable. The printed A4 student sheet is blank: no live answers, feedback, or controls. Use browser print preview to verify printer scaling and margins.
+- Existing optional teacher worksheet answer keys remain. No student practice solutions are revealed.
 
-## V2 curriculum-informed preview
-Adds upgrade.js, original SVG diagrams and additional question templates. Based on selected content from SCSA Western Australian Curriculum Mathematics Scope and sequence P–6 and 7–10 (2025, implementation 2026). Not endorsed by SCSA; not comprehensive curriculum mapping. Kindergarten is separate. Ten difficulty settings vary number ranges and some templates, not a fully validated progression. ThinkIQ currently uses mixed practice generators. Online answers remain hidden; worksheet keys remain optional. Upload all seven files at repository root. No external libraries required.
+## Files
+index.html, style.css, app.js, topics.js, upgrade.js, vocabulary.js, numberday.js, privacy.html, README.md.
 
-Version 2.1: topic headings, ten level tabs, compact responsive question cards and navy missing-value squares. Upload all files to existing repository.
-
-V2.2: 12 questions per practice page; tiered arithmetic, linear equations and picture graphs. Other skills retain existing difficulty generators.
+## Validation and limitations
+JavaScript syntax checks plus a simulated DOM interaction harness verified all year/subtopic targets, all 5 times-table groupings, numeric answer checks, filtering, all Number of the Day templates across multiple values, and existing practice/worksheet routes. The local Chromium executable was unavailable, so real-browser layout and print pagination were not verified. Test those on the deployed site. Curriculum groupings are based on the existing curriculum-informed catalog, not certified comprehensive SCSA alignment. No changes have been deployed directly or live analytics verified. Keep any other changes made since V2.2 if your live repository differs. All original question templates carried over have not been independently audited for mathematical correctness.
